@@ -1,35 +1,38 @@
 # Contact Intelligent
 
-Contact Intelligent devient le module de mémoire relationnelle du socle central **Mon Univers**.
+**Contact Intelligent est désormais le module relationnel du socle unique Mon Univers.**
 
-## Socle unique
+## Source de vérité unique
 
-- Authentification et comptes : Supabase central de Mon Univers.
-- Contacts : `public.central_contacts`.
-- Historique des échanges : `public.central_contact_interactions`.
-- Documents : `public.central_documents`, reliés aux contacts par `public.central_contact_documents`.
-- Fichiers et stockage : `public.storage_file_index` et stockage privé central de Mon Univers.
-- Catégories dynamiques et informations extraites : `public.document_categories` et `public.document_facts`.
-- Provenance et rapprochement des fiches : `public.central_contact_sources`.
+L'interface active se trouve dans Mon Univers :
+https://mon-univers.rodolphetorrestirado.com/contacts.html
 
-La page de référence est désormais [Contact Intelligent dans Mon Univers](https://mon-univers.rodolphetorrestirado.com/contacts.html). Il n'y a pas de deuxième base ni de deuxième compte à créer.
+Elle utilise le compte central Mon Univers et le projet Supabase existant. Aucun deuxième projet Supabase, compte utilisateur ou stockage autonome n'est créé pour Contact Intelligent.
 
-## Transfert de l'ancien répertoire local
+Les données centrales sont partagées selon les droits de l'utilisateur :
+- contacts : `public.central_contacts` ;
+- identifiants de rapprochement entre applications : `public.central_contact_sources` ;
+- appels, messages, rendez-vous et autres échanges : `public.central_contact_interactions` ;
+- documents associés : `public.central_contact_documents` et `public.central_documents` ;
+- fichiers et pièces jointes : index et stockage privé central Mon Univers ;
+- catégories et faits extraits : `public.document_categories` et `public.document_facts`.
 
-L'ancienne version de ce site peut encore contenir des fiches, échanges, photos et documents dans le stockage local du navigateur. Ces données ne peuvent pas être lues automatiquement depuis le domaine Mon Univers, car les navigateurs isolent le stockage entre domaines.
+## Anciennes données locales
 
-1. Ouvrir cette ancienne interface et choisir **Transférer mes données vers Mon Univers**.
-2. Le fichier JSON de sauvegarde est téléchargé et la page centrale s'ouvre.
-3. Dans Contact Intelligent sur Mon Univers, choisir **Importer l'ancien répertoire Contact Intelligent** et sélectionner le fichier JSON.
-4. L'import rapproche les fiches par identifiant source, e-mail ou téléphone, puis transfère les échanges et pièces jointes vers le stockage central.
-5. Les données locales originales ne sont pas supprimées par l'import.
+L'ancienne version stockait les données dans `localStorage` du navigateur. La page d'accueil de ce dépôt est désormais un portail de migration : elle lit l'ancien répertoire local et permet de télécharger une sauvegarde JSON, sans effacer les données du navigateur.
 
-Ne supprimez pas les données du navigateur ni le fichier exporté avant d'avoir vérifié le résultat dans Mon Univers.
+1. Ouvrir ce site dans le navigateur qui contient les anciennes fiches.
+2. Télécharger l'export.
+3. Ouvrir Contact Intelligent depuis Mon Univers.
+4. Utiliser **Importer l'ancien répertoire Contact Intelligent** et sélectionner le JSON.
+5. Vérifier les contacts, événements, photos et documents importés avant de considérer la migration terminée.
+
+L'ancienne interface complète est conservée dans `legacy.html` à titre d'archive de récupération. Elle n'est plus l'interface active et ne doit pas servir à créer de nouvelles données.
+
+## Limites actuelles
+
+Le schéma central et le transfert des anciennes données sont préparés. Le raccordement automatique de toutes les applications, la synchronisation bidirectionnelle complète, l'analyse/OCR de tous les formats documentaires et la suppression automatique des doublons ne sont pas encore opérationnels. Les fichiers identiques ne doivent être supprimés qu'après vérification de leur empreinte, de l'exemplaire conservé et de leurs références.
 
 ## Publication
 
-Le dépôt reste publié par Cloudflare Pages depuis GitHub. Aucun déploiement Vercel ou Netlify n'est utilisé.
-
-## Intégrations automatiques
-
-La base centrale et les relations documentaires sont préparées. Les connecteurs de chaque application, l'analyse automatique de tous les formats de documents, l'OCR, la synchronisation bidirectionnelle complète et le nettoyage automatique des doublons doivent encore être activés et testés avant d'être considérés comme opérationnels. Les fichiers identiques ne doivent être supprimés qu'après vérification de leur empreinte, de l'exemplaire conservé et de leurs références.
+Le dépôt reste relié à Cloudflare Pages via GitHub. Aucun déploiement Vercel ou Netlify n'est utilisé.
