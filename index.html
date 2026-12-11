@@ -208,6 +208,28 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clear
 function normalizeItems(items,fallback,type){if(Array.isArray(items)&&items.length)return items.map(x=>typeof x==='string'?{value:x,type:type||'Autre'}:{value:x.value||'',type:x.type||type||'Autre'}).filter(x=>x.value);return fallback?[{value:fallback,type:type||'Autre'}]:[];}
 function fromDb(row,photoUrl){const x=row.custom_fields||{};const emails=normalizeItems(x.legacy_emails,row.email,'Autre');const phones=normalizeItems(x.legacy_phones,row.phone,'Autre');const links=normalizeItems(x.legacy_links,null,'Autre');const social=normalizeItems(row.social_links,null,'Autre');const allLinks=[...links];for(const link of social){if(!allLinks.some(v=>String(v.value).toLowerCase()===String(link.value).toLowerCase()))allLinks.push(link);}const facebook=x.legacy_facebook||allLinks.find(v=>(v.type||'').toLowerCase()==='facebook')?.value||'';return {...row,id:row.id,name:row.display_name,company:row.company||'',role:x.legacy_role||row.job_title||'',emails,phones,addresses:normalizeItems(row.addresses,null,'Autre'),links:allLinks,email:row.email||emails[0]?.value||'',phone:row.phone||phones[0]?.value||'',facebook,photo:photoUrl||'',photoFileId:row.photo_file_id||null,category:x.legacy_category||row.relationship_type||'other',notes:row.notes||'',favorite:!!row.favorite,createdAt:row.created_at,events:[],documents:[],customFields:x};}
 function toDb(c){const emails=normalizeItems(c.emails,null,'Autre'),phones=normalizeItems(c.phones,null,'Autre'),links=normalizeItems(c.links,null,'Autre'),addresses=normalizeItems(c.addresses,null,'Autre');const social=[...links];if(c.facebook&&!social.some(x=>String(x.value).toLowerCase()===String(c.facebook).toLowerCase()))social.push({value:c.facebook,type:'Facebook'});return {display_name:String(c.name||'').trim(),email:emails[0]?.value||null,phone:phones[0]?.value||null,company:c.company||null,job_title:c.role||null,notes:c.notes||'',addresses,social_links:social,tags:Array.isArray(c.tags)?c.tags:[],favorite:!!c.favorite,source_app:APP,relationship_type:c.category||'other',custom_fields:{...(c.customFields||{}),legacy_emails:emails,legacy_phones:phones,legacy_links:links,legacy_facebook:c.facebook||'',legacy_category:c.category||'other',legacy_role:c.role||''}};}
+async function requestParentSession(){
+ if(window.parent===window)return null;
+ let parentOrigin='';
+ try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
+ if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+ return await new Promise((resolve,reject)=>{
+  const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
+  const timer=setTimeout(()=>{window.removeEventListener('message',receive);reject(new Error('Mon Univers ne répond pas à la demande de connexion.'));},10000);
+  function receive(event){
+   if(event.source!==window.parent||event.origin!==parentOrigin)return;
+   const data=event.data||{};
+   if(data.nonce!==nonce||data.app!==APP)return;
+   if(data.type==='MU_CENTRAL_APP_SESSION_ERROR'){
+    clearTimeout(timer);window.removeEventListener('message',receive);reject(new Error(data.error||'Connexion centrale impossible.'));return;
+   }
+   if(data.type!=='MU_CENTRAL_APP_SESSION_RESPONSE'||!data.token_hash||data.otp_type!=='magiclink')return;
+   clearTimeout(timer);window.removeEventListener('message',receive);resolve({token_hash:data.token_hash,type:data.otp_type});
+  }
+  window.addEventListener('message',receive);
+  window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:APP},parentOrigin);
+ });
+}
 async function getSession(){
  const params=new URLSearchParams(location.hash.slice(1));
  const tokenHash=params.get('token_hash'),tokenType=params.get('type');
@@ -222,8 +244,16 @@ async function getSession(){
   if(current.error)throw current.error;
   session=current.data.session;
  }
+ if(!session?.user&&window.parent!==window){
+  const handoff=await requestParentSession();
+  if(handoff){
+   const verified=await supabase.auth.verifyOtp({token_hash:handoff.token_hash,type:handoff.type});
+   if(verified.error)throw verified.error;
+   session=verified.data.session;
+  }
+ }
  if(!session?.user){
-  location.replace('https://mon-univers.rodolphetorrestirado.com/applications.html?open=contact-intelligent');
+  location.replace('https://mon-univers.rodolphetorrestirado.com/applications?open=contact-intelligent');
   return null;
  }
  const {data:access,error:accessError}=await supabase.from('app_access')
