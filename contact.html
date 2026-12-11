@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b27">
+<title>Créer une fiche — Contact Intelligent</title>
+<style>
+:root{color-scheme:dark;--cyan:#20eaff;--violet:#9b63ff;--pink:#ff45df;--text:#fff;--muted:#d9d5f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 18px;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(0,217,255,.36),transparent 34%),radial-gradient(ellipse at 88% 14%,rgba(28,92,255,.32),transparent 35%),radial-gradient(ellipse at 53% 96%,rgba(255,24,211,.25),transparent 38%),linear-gradient(135deg,#03071d,#090a31 48%,#10051f);background-attachment:fixed}
+button,input,select,textarea{font:inherit}
+.page{max-width:900px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:13px}.brand img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:14px;padding:3px}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:750}
+h1{font-size:clamp(25px,4vw,36px);margin:3px 0}.subtitle{margin:0;color:var(--muted)}
+.btn{border:1px solid rgba(110,220,255,.65);border-radius:12px;padding:10px 15px;color:#fff;background:rgba(7,12,48,.85);font-weight:650;cursor:pointer}
+.btn.primary{border:1px solid rgba(255,255,255,.5);background:linear-gradient(105deg,#00bcd4,#315ce8 45%,#9135df 78%,#d52bb6);box-shadow:0 0 18px rgba(0,225,255,.2)}
+.card{background:rgba(5,9,35,.94);border:1px solid rgba(91,218,255,.72);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 20px 70px rgba(0,0,20,.48),0 0 28px rgba(0,207,255,.13)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(97,216,255,.28)}
+.card-head h2{margin:0;font-size:21px}.required{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field-row{display:grid;gap:7px}.field-row.full{grid-column:1/-1}
+label{font-size:13px;color:#f0eaff;font-weight:650}
+input,select,textarea{width:100%;border:1px solid rgba(105,207,255,.58);border-radius:11px;padding:12px 13px;background:#111a43;color:#fff;outline:none}
+input::placeholder,textarea::placeholder{color:#aaa9cc}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(32,234,255,.15)}
+textarea{min-height:125px;resize:vertical}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(97,216,255,.28)}
+.help{color:var(--muted);font-size:12px;margin:18px 0 0}
+@media(max-width:600px){body{padding:18px 12px}header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.field-row.full{grid-column:auto}.actions{flex-direction:column-reverse}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+ <div class="brand"><img src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><div><div class="eyebrow">Contact Intelligent</div><h1>Créer une fiche</h1><p class="subtitle">Ajoutez une personne à votre répertoire relationnel.</p></div></div>
+ <button class="btn" type="button" id="backTop">← Retour au répertoire</button>
+</header>
+<section class="card">
+ <div class="card-head"><h2>Nouvelle fiche contact</h2><span class="required">* Champ obligatoire</span></div>
+ <form id="createForm">
+  <div class="grid">
+   <div class="field-row"><label for="name">Nom complet *</label><input id="name" required autocomplete="name" placeholder="Prénom et nom"></div>
+   <div class="field-row"><label for="company">Société / organisation</label><input id="company" placeholder="Entreprise"></div>
+   <div class="field-row"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr"></div>
+   <div class="field-row"><label for="phone">Téléphone</label><input id="phone" type="tel" autocomplete="tel" placeholder="+33…"></div>
+   <div class="field-row"><label for="category">Type de relation</label><select id="category"><option value="personal">Personnel</option><option value="professional">Professionnel</option><option value="other">Autre</option></select></div>
+   <div class="field-row"><label for="role">Fonction / relation</label><input id="role" placeholder="Collègue, ami, client…"></div>
+   <div class="field-row full"><label for="address">Adresse</label><input id="address" autocomplete="street-address" placeholder="Adresse postale"></div>
+   <div class="field-row full"><label for="notes">Notes privées</label><textarea id="notes" placeholder="Informations utiles sur cette relation…"></textarea></div>
+  </div>
+  <p class="help">La fiche sera enregistrée dans le répertoire de ce navigateur, comme les autres contacts.</p>
+  <div class="actions"><button class="btn" type="button" id="cancelBtn">Annuler</button><button class="btn primary" type="submit">Enregistrer la fiche</button></div>
+ </form>
+</section>
+</main>
+<script>
+(()=> {
+ const KEY='contact-intelligent-v1';
+ const back=()=>{window.location.href='./index.html';};
+ document.getElementById('backTop').addEventListener('click',back);
+ document.getElementById('cancelBtn').addEventListener('click',back);
+ document.getElementById('createForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const value=id=>document.getElementById(id).value.trim();
+  const contact={id:crypto.randomUUID(),createdAt:new Date().toISOString(),events:[],favorite:false,name:value('name'),company:value('company'),email:value('email'),phone:value('phone'),category:value('category'),role:value('role'),address:value('address'),notes:value('notes')};
+  let contacts=[];
+  try{const saved=localStorage.getItem(KEY);if(saved){contacts=JSON.parse(saved);if(!Array.isArray(contacts))contacts=[];}}catch{alert('Impossible de lire le répertoire local.');return;}
+  contacts.push(contact);
+  try{localStorage.setItem(KEY,JSON.stringify(contacts));}catch{alert('Impossible d’enregistrer la fiche dans ce navigateur.');return;}
+  window.location.href='./index.html?created=1';
+ });
+})();
+</script>
+</body>
+</html>
