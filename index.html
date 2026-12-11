@@ -93,6 +93,21 @@ dialog::backdrop{background:rgba(0,3,25,.72)!important;backdrop-filter:blur(8px)
 @media(max-width:560px){.top{background:rgba(5,10,42,.2)!important}.hero-card,.panel,.stat{backdrop-filter:blur(18px) saturate(175%)!important}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
 
+
+/* TRANSPARENCE TOTALE — le fond d'écran reste visible à travers l'interface */
+.top,.hero-card,.panel,.stat,.contact,.info,.notice,.empty,.field,.btn,.tag,
+.detail-empty,.toolbar,.profile,.contact-list,
+.form-row input,.form-row select,.form-row textarea{
+ background:transparent!important;background-color:transparent!important;
+}
+.top,.hero-card,.panel,.stat,.contact,.info,.notice,.empty,.field,.btn,.tag{box-shadow:none!important}
+.top,.hero-card,.panel,.stat,.contact,.info,.notice,.empty,.field,.btn{border-color:rgba(125,220,255,.22)!important}
+.contact:hover,.contact.active{background:rgba(0,225,255,.055)!important;border-color:rgba(111,239,255,.72)!important;box-shadow:0 0 14px rgba(0,220,255,.10)!important}
+.btn.primary{background:linear-gradient(105deg,rgba(0,234,255,.78),rgba(36,109,255,.78) 38%,rgba(141,53,255,.78) 70%,rgba(255,54,213,.78))!important;box-shadow:0 0 14px rgba(0,225,255,.22)!important}
+.field:focus{background:rgba(0,10,38,.10)!important}
+dialog{background:rgba(5,9,31,.18)!important;backdrop-filter:blur(8px)!important}
+@media(max-width:560px){.top,.hero-card,.panel,.stat{background:transparent!important}}
+
 </style>
 </head>
 <body>
