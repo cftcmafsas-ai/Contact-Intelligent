@@ -148,7 +148,7 @@ dialog::backdrop {
 <div class="shell">
 <header class="top">
  <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><div><div class="eyebrow">Votre espace relationnel</div><h1>Contact Intelligent</h1><p>Les personnes, les échanges et leur histoire réunis.</p></div></div>
- <div class="top-actions"><button class="btn ghost" id="exportBtn">Exporter mes données</button><button class="btn primary" id="addBtn">＋ Nouveau contact</button></div>
+ <div class="top-actions"><button class="btn ghost" id="exportBtn">Exporter mes données</button><button class="btn primary" id="addBtn">＋ Créer une fiche</button></div>
 </header>
 <section class="hero">
  <div class="hero-card"><div class="eyebrow">Un répertoire vivant</div><h2>Chaque relation a son histoire.</h2><p>Retrouvez vos contacts et gardez une trace organisée de vos échanges : messages, appels, rendez-vous, notes et documents associés.</p></div>
@@ -213,7 +213,7 @@ function renderDetail(){
 }
 function openContact(c){$('contactForm').reset();$('contactId').value=c?.id||'';$('contactModalTitle').textContent=c?'Modifier le contact':'Nouveau contact';['name','company','email','phone','category','role','address','notes'].forEach(k=>$(k).value=c?.[k]|| (k==='category'?'personal':''));$('contactDialog').showModal();}
 function openEvent(){if(!selected)return;$('eventForm').reset();$('eventDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);$('eventDialog').showModal();}
-$('addBtn').onclick=()=>openContact();$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+$('addBtn').onclick=()=>{window.location.href='./contact.html';};$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('contactForm').onsubmit=e=>{e.preventDefault();const id=$('contactId').value;const old=contacts.find(c=>c.id===id);const c={...(old||{id:crypto.randomUUID(),createdAt:new Date().toISOString(),events:[],favorite:false}),name:$('name').value.trim(),company:$('company').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),category:$('category').value,role:$('role').value.trim(),address:$('address').value.trim(),notes:$('notes').value.trim()};if(old)Object.assign(old,c);else contacts.push(c);selected=c.id;save();$('contactDialog').close();render();toast(old?'Contact mis à jour.':'Contact ajouté.');};
 $('eventForm').onsubmit=e=>{e.preventDefault();const c=contacts.find(x=>x.id===selected);if(!c)return;c.events=c.events||[];c.events.push({id:crypto.randomUUID(),type:$('eventType').value,date:new Date($('eventDate').value).toISOString(),direction:$('eventDirection').value,source:$('eventSource').value.trim(),summary:$('eventSummary').value.trim()});save();$('eventDialog').close();render();toast('Échange ajouté à l’historique.');};
