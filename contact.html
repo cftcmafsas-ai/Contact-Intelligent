@@ -54,6 +54,8 @@ textarea{min-height:125px;resize:vertical}
   <div class="grid">
    <div class="field-row"><label for="name">Nom complet *</label><input id="name" required autocomplete="name" placeholder="Prénom et nom"></div>
    <div class="field-row"><label for="company">Société / organisation</label><input id="company" placeholder="Entreprise"></div>
+   <div class="field-row full"><label for="photo">Photo du contact</label><input id="photo" type="file" accept="image/*"><small class="help">La photo sera affichée dans le répertoire et la fiche.</small></div>
+   <div class="field-row full"><label for="facebook">Profil Facebook</label><input id="facebook" type="url" placeholder="https://www.facebook.com/…"></div>
    <div class="field-row full"><label>Adresses e-mail</label><div class="repeat-section" id="emails"></div><button class="btn add-row" type="button" data-add="emails">＋ Ajouter une adresse e-mail</button></div>
    <div class="field-row full"><label>Numéros de téléphone</label><div class="repeat-section" id="phones"></div><button class="btn add-row" type="button" data-add="phones">＋ Ajouter un numéro</button></div>
    <div class="field-row"><label for="category">Type de relation</label><select id="category"><option value="personal">Personnel</option><option value="professional">Professionnel</option><option value="other">Autre</option></select></div>
@@ -84,10 +86,11 @@ textarea{min-height:125px;resize:vertical}
  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addRow(b.dataset.add)));
  ['emails','phones','addresses','links'].forEach(g=>addRow(g));
  function readRows(group){return [...$(group).querySelectorAll('.repeat-item')].map(r=>({value:r.querySelector('input').value.trim(),type:r.querySelector('select').value})).filter(x=>x.value);}
- $('createForm').addEventListener('submit',e=>{
+ $('createForm').addEventListener('submit',async e=>{
   e.preventDefault();const value=id=>$(id).value.trim();
   const emails=readRows('emails'),phones=readRows('phones'),addresses=readRows('addresses'),links=readRows('links');
-  const contact={id:crypto.randomUUID(),createdAt:new Date().toISOString(),events:[],favorite:false,name:value('name'),company:value('company'),category:value('category'),role:value('role'),emails,phones,addresses,links,notes:value('notes'),
+  let photo='';const photoFile=$('photo').files[0];if(photoFile){if(!photoFile.type.startsWith('image/')||photoFile.size>5*1024*1024){alert('La photo doit être une image de 5 Mo maximum.');return;}photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(photoFile);});}
+  const contact={id:crypto.randomUUID(),createdAt:new Date().toISOString(),events:[],documents:[],favorite:false,photo,facebook:value('facebook'),name:value('name'),company:value('company'),category:value('category'),role:value('role'),emails,phones,addresses,links,notes:value('notes'),
    email:emails[0]?.value||'',phone:phones[0]?.value||'',address:addresses[0]?.value||''};
   let contacts=[];try{const saved=localStorage.getItem(KEY);if(saved){contacts=JSON.parse(saved);if(!Array.isArray(contacts))contacts=[];}}catch{alert('Impossible de lire le répertoire local.');return;}
   contacts.push(contact);try{localStorage.setItem(KEY,JSON.stringify(contacts));}catch{alert('Impossible d’enregistrer la fiche dans ce navigateur.');return;}
