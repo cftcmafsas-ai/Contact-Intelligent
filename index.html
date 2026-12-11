@@ -202,7 +202,7 @@ let contacts=[];let selected=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(contacts));}catch(e){toast('Enregistrement impossible : espace local insuffisant.');}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(contacts));return true;}catch(e){toast('Enregistrement impossible : espace local insuffisant. Réduisez la taille des fichiers ou exportez une sauvegarde.');return false;}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2600);};
 const fmt=d=>{try{return new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(d));}catch{return d||''}};
 function render(){
@@ -247,7 +247,7 @@ function extractContactData(text){
  return out;
 }
 async function ingestContactFile(file){
- const c=contacts.find(x=>x.id===selected);if(!c||!file)return;
+ const c=contacts.find(x=>x.id===selected);if(!c||!file)return;const previous=JSON.stringify(c);
  if(file.size>10*1024*1024){toast('Fichier trop volumineux : limite de 10 Mo.');return;}
  try{
   const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file);});
@@ -262,7 +262,7 @@ async function ingestContactFile(file){
   if(readable){if(info.name&&!c.name)c.name=info.name;if(info.company&&!c.company)c.company=info.company;if(info.role&&!c.role)c.role=info.role;c.emails=merge(c.emails,info.emails,'Import de fichier');c.phones=merge(c.phones,info.phones,'Import de fichier');c.links=merge(c.links,info.urls,'Lien détecté');c.email=c.emails[0]?.value||c.email||'';c.phone=c.phones[0]?.value||c.phone||'';}
   c.documents=c.documents||[];c.documents.push({id:crypto.randomUUID(),name:file.name,type:file.type||'application/octet-stream',size:file.size,data,addedAt:new Date().toISOString(),source:'Fichier importé dans la fiche',extracted:readable?info:null});
   c.events=c.events||[];c.events.push({id:crypto.randomUUID(),type:'Document reçu',date:new Date().toISOString(),direction:'entrant',status:'Archivé',source:'Fiche contact',subject:file.name,summary:readable?'Document archivé. Les informations détectées ont été ajoutées aux champs vides ou aux listes sans doublon.':'Document archivé. Extraction non disponible pour ce format.',attachments:[{name:file.name,type:file.type,size:file.size,sizeLabel:(file.size/1024/1024).toFixed(2)+' Mo',data}]});
-  save();render();toast('Document enregistré dans la fiche contact.');
+  if(!save()){Object.assign(c,JSON.parse(previous));render();return;}render();toast('Document enregistré dans la fiche contact.');
  }catch(err){toast('Lecture du fichier impossible : '+(err.message||'erreur'));}
 }
 $('contactDocumentInput').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(file)ingestContactFile(file);});
