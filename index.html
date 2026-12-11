@@ -108,6 +108,40 @@ dialog::backdrop{background:rgba(0,3,25,.72)!important;backdrop-filter:blur(8px)
 dialog{background:rgba(5,9,31,.18)!important;backdrop-filter:blur(8px)!important}
 @media(max-width:560px){.top,.hero-card,.panel,.stat{background:transparent!important}}
 
+
+/* TRANSPARENCE INTEGRALE DES SURFACES — fond animé visible sans voile ni flou */
+.top,.hero-card,.panel,.stat,.contact,.info,.notice,.empty,
+.toolbar,.contact-list,.detail-empty,.profile,.detail-grid,
+.field,.btn,.btn.primary,.btn.ghost,.tag,.section-title,
+.modal-head,.modal-body,.modal-foot,.form-row,
+dialog,.toast {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+dialog::backdrop {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.hero-card:after { opacity: 0 !important; }
+.contact:hover,.contact.active {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: 0 0 12px rgba(32,234,255,.12) !important;
+}
+.btn.primary:hover,.btn:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.field:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 </style>
 </head>
 <body>
