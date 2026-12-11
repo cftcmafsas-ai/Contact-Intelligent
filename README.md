@@ -1,10 +1,10 @@
 # Contact Intelligent
 
-Contact Intelligent est une application intégrée à Mon Univers. Son interface active et toutes ses fonctions sont désormais hébergées dans le dépôt Mon-Univers.
+Contact Intelligent est une application web autonome publiée sur Cloudflare Pages.
 
-- Adresse : https://mon-univers.rodolphetorrestirado.com/contacts
-- Accès : session centrale Mon Univers.
-- Données : socle Supabase et stockage privé central Mon Univers.
-- Aucune interface autonome, aucun compte séparé et aucune base distincte.
+- Adresse directe : https://contact-intelligent.pages.dev/
+- Interface : servie directement par ce dépôt, sans redirection vers une page de connexion.
+- Données : socle Supabase et stockage privé centralisés dans Mon Univers.
+- Accès aux données privées : session centrale Mon Univers lorsqu'elle est disponible ; aucune authentification séparée Contact Intelligent.
 
-Ce dépôt n'héberge plus d'application web autonome. Le fichier du logo Rodolphe Torres Tirado est conservé comme ressource graphique utilisée par l'interface intégrée.
+L'ouverture directe affiche l'application. Sans session centrale, les données privées restent protégées et les actions qui les modifient sont désactivées. Depuis Mon Univers, l'application utilise la session centrale et retrouve ses fonctions connectées.
