@@ -218,10 +218,16 @@ body::after{
 #contactsLayout>#contactDirectory~.panel{
  display:block!important;grid-column:2!important;grid-row:1!important;min-width:0!important;
 }
+/* Le répertoire reste à gauche, même sur une fenêtre étroite.
+   La fiche conserve sa largeur minimale de 520 px. */
 @media(max-width:880px){
- #contactsLayout.layout{grid-template-columns:minmax(0,1fr)!important}
- #contactsLayout>#contactDirectory,
- #contactsLayout>#contactDirectory~.panel{grid-column:1!important;grid-row:auto!important}
+ #contactsLayout.layout{
+  grid-template-columns:minmax(220px,.7fr) minmax(520px,1.3fr)!important;
+  width:max-content!important;
+  min-width:100%!important;
+ }
+ #contactsLayout>#contactDirectory{grid-column:1!important;grid-row:1!important}
+ #contactsLayout>#contactDirectory~.panel{grid-column:2!important;grid-row:1!important}
 }
 
 </style>
