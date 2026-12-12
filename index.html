@@ -275,6 +275,81 @@ body::after{
  #contactsLayout>#contactDirectory,
  #contactsLayout>#contactDetail{padding:14px!important}
 }
+
+/* PAGE DE TRAVAIL APRÈS L'ACCUEIL — répertoire et fiche sur deux pages côte à côte.
+   Le premier écran et le mode de création restent inchangés. */
+body:not(.create-page) #contactsLayout.layout{
+  display:grid!important;
+  grid-template-columns:minmax(280px,.82fr) 38px minmax(520px,1.35fr)!important;
+  grid-template-rows:minmax(620px,auto)!important;
+  gap:0!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:838px!important;
+  max-width:none!important;
+  overflow:visible!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+body:not(.create-page) #contactsLayout.layout > #contactDirectory,
+body:not(.create-page) #contactsLayout.layout > #contactDetail{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  width:auto!important;
+  min-height:620px!important;
+  margin:0!important;
+  padding:22px 24px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body:not(.create-page) #contactsLayout.layout > #contactDirectory{
+  grid-column:1!important;grid-row:1!important;
+  border-right:0!important;
+}
+body:not(.create-page) #contactsLayout.layout > .contact-book-spine{
+  display:block!important;
+  grid-column:2!important;grid-row:1!important;
+  width:38px!important;min-width:38px!important;height:100%!important;
+  min-height:620px!important;align-self:stretch!important;
+  border:0!important;border-left:1px solid rgba(93,225,255,.48)!important;
+  border-right:1px solid rgba(160,105,255,.35)!important;
+  background:
+    linear-gradient(90deg,rgba(0,225,255,.02),rgba(0,225,255,.18) 35%,rgba(127,112,255,.24) 55%,rgba(255,60,220,.08) 80%,rgba(0,225,255,.02))!important;
+  box-shadow:0 0 16px rgba(0,220,255,.16),inset 0 0 12px rgba(0,220,255,.12)!important;
+  pointer-events:none!important;
+}
+body:not(.create-page) #contactsLayout.layout > #contactDetail{
+  grid-column:3!important;grid-row:1!important;
+  border-left:0!important;
+}
+body:not(.create-page) #contactsLayout #contactList{
+  flex:1 1 auto!important;min-height:180px!important;max-height:calc(100vh - 330px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+}
+body:not(.create-page) #contactsLayout .contact-create-button{
+  flex:0 0 auto!important;width:100%!important;margin:0 0 14px!important;
+}
+@media(max-width:900px){
+  body:not(.create-page) #contactsLayout.layout{
+    grid-template-columns:minmax(260px,.72fr) 24px minmax(520px,1.28fr)!important;
+    min-width:804px!important;
+  }
+  body:not(.create-page) #contactsLayout.layout > .contact-book-spine{
+    width:24px!important;min-width:24px!important;
+  }
+  body:not(.create-page) #contactsLayout.layout > #contactDirectory,
+  body:not(.create-page) #contactsLayout.layout > #contactDetail{padding:16px!important}
+}
+
 </style>
 <!-- Publication GitHub : source statique racine -->
 </head>
