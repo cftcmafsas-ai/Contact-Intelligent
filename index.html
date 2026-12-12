@@ -143,6 +143,30 @@ body.create-page .shell>header,body.create-page .shell>.hero,body.create-page .s
 body.create-page #contactDialog{position:relative;inset:auto;display:block;margin:10px auto 28px;width:min(900px,100%);max-width:900px;max-height:none;overflow:visible}
 body.create-page #contactDialog::backdrop{display:none}
 body.create-page #contactDialog .modal-body{max-height:none;overflow:visible}
+
+/* CORRECTION NETTETE — conserver les sphères rondes, supprimer uniquement le flou */
+body{
+ background:linear-gradient(135deg,#03071d 0%,#090a31 48%,#10051f 100%)!important;
+ background-attachment:fixed!important;
+}
+body::before{
+ background:
+  radial-gradient(circle at 7% 18%,rgba(255,255,255,.32) 0 11px,rgba(244,111,255,.30) 12px 18px,transparent 58px),
+  radial-gradient(circle at 23% 76%,rgba(255,255,255,.22) 0 25px,rgba(105,101,255,.25) 26px 35px,transparent 82px),
+  radial-gradient(circle at 43% 22%,rgba(255,255,255,.28) 0 8px,rgba(75,190,255,.28) 9px 15px,transparent 48px),
+  radial-gradient(circle at 68% 68%,rgba(255,255,255,.23) 0 19px,rgba(239,82,229,.29) 20px 28px,transparent 76px),
+  radial-gradient(circle at 91% 30%,rgba(255,255,255,.25) 0 31px,rgba(76,154,255,.27) 32px 42px,transparent 105px),
+  radial-gradient(circle at 83% 91%,rgba(255,255,255,.20) 0 11px,rgba(190,75,255,.29) 12px 19px,transparent 58px),
+  radial-gradient(circle at 49% 91%,rgba(255,255,255,.20) 0 6px,rgba(63,185,255,.26) 7px 12px,transparent 42px);
+ filter:saturate(2) contrast(1.15);
+ animation:contact-bubble-drift 30s ease-in-out infinite alternate;
+}
+.top,.hero-card,.panel,.stat,.contact,.info,.notice,.empty,.field,.btn,.tag,
+dialog,dialog::backdrop{
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+
 </style>
 </head>
 <body>
