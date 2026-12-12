@@ -498,7 +498,7 @@ async function saveContact(event,automatic=false){
  event?.preventDefault?.();
  if(contactSavePromise){
   await contactSavePromise;
-  if(!automatic&&$('contactDialog').open)return saveContact(null,false);
+  if($('contactDialog').open&&user&&$('name').value.trim()&&$('contactForm').checkValidity())return saveContact(null,automatic);
   return true;
  }
  if(!user){
