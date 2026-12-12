@@ -167,6 +167,40 @@ dialog,dialog::backdrop{
  -webkit-backdrop-filter:none!important;
 }
 
+
+/* FIX CALQUES LUMINEUX — sphères et halos visibles au-dessus du fond */
+body{position:relative;isolation:isolate;background-color:#05091f!important}
+body::before,body::after{
+ content:""!important;
+ position:fixed!important;
+ inset:-8%!important;
+ z-index:0!important;
+ display:block!important;
+ pointer-events:none!important;
+}
+body::before{
+ background:
+  radial-gradient(circle at 7% 18%,rgba(255,255,255,.72) 0 7px,rgba(244,111,255,.72) 8px 17px,rgba(244,111,255,.16) 18px 34px,transparent 58px),
+  radial-gradient(circle at 23% 76%,rgba(255,255,255,.60) 0 13px,rgba(105,101,255,.68) 14px 31px,rgba(105,101,255,.15) 32px 54px,transparent 82px),
+  radial-gradient(circle at 43% 22%,rgba(255,255,255,.76) 0 6px,rgba(75,190,255,.72) 7px 14px,rgba(75,190,255,.15) 15px 29px,transparent 48px),
+  radial-gradient(circle at 68% 68%,rgba(255,255,255,.65) 0 10px,rgba(239,82,229,.72) 11px 26px,rgba(239,82,229,.15) 27px 48px,transparent 76px),
+  radial-gradient(circle at 91% 30%,rgba(255,255,255,.70) 0 18px,rgba(76,154,255,.72) 19px 39px,rgba(76,154,255,.16) 40px 70px,transparent 105px),
+  radial-gradient(circle at 83% 91%,rgba(255,255,255,.62) 0 7px,rgba(190,75,255,.72) 8px 18px,rgba(190,75,255,.15) 19px 35px,transparent 58px),
+  radial-gradient(circle at 49% 91%,rgba(255,255,255,.62) 0 5px,rgba(63,185,255,.72) 6px 12px,rgba(63,185,255,.15) 13px 25px,transparent 42px)!important;
+ filter:saturate(1.45) contrast(1.08)!important;
+ animation:contact-bubble-drift 30s ease-in-out infinite alternate!important;
+ opacity:1!important;
+}
+body::after{
+ background:
+  radial-gradient(ellipse at 18% 28%,rgba(0,225,255,.32),transparent 38%),
+  radial-gradient(ellipse at 78% 55%,rgba(255,35,218,.27),transparent 42%),
+  radial-gradient(ellipse at 52% 92%,rgba(40,100,255,.24),transparent 44%)!important;
+ filter:none!important;
+ opacity:1!important;
+}
+.shell{position:relative!important;z-index:1!important}
+
 </style>
 </head>
 <body>
