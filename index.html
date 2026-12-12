@@ -435,7 +435,7 @@ async function getSession(){
  return session;
 }
 async function signedUrl(fileId){if(!fileId)return '';const {data:file,error:fileError}=await supabase.from('storage_file_index').select('id').eq('owner_id',user.id).eq('id',fileId).maybeSingle();if(fileError||!file)return '';const {data:replicas,error}=await supabase.from('storage_file_replicas').select('bucket_id,object_path,replica_status,target').eq('owner_id',user.id).eq('file_id',fileId).eq('target','cloud').eq('replica_status','verified').limit(5);if(error||!replicas?.length)return '';for(const replica of replicas){const {data}=await supabase.storage.from(replica.bucket_id||BUCKET).createSignedUrl(replica.object_path,3600);if(data?.signedUrl)return data.signedUrl;}return '';}
-async function load(){try{const {data:{session},error:sessionError}=await supabase.auth.getSession();if(sessionError)throw sessionError;const current=session?.user||null;if(!current){user=null;contacts=[];selected=null;render();document.querySelectorAll('.shell button').forEach(button=>{button.disabled=true;button.title='Ouvrez Contact Intelligent depuis votre espace Mon Univers pour utiliser les données privées.';});return;}user=current;const [contactResult,eventResult,relationResult,documentResult]=await Promise.all([
+async function load(){try{const {data:{session},error:sessionError}=await supabase.auth.getSession();if(sessionError)throw sessionError;const current=session?.user||null;if(!current){user=null;contacts=[];selected=null;render();document.querySelectorAll('.shell button').forEach(button=>{if(button.id==='createContactBtn'){button.disabled=false;button.title='Ouvrir une nouvelle fiche contact.';return;}button.disabled=true;button.title='Ouvrez Contact Intelligent depuis votre espace Mon Univers pour utiliser les données privées.';});return;}user=current;const [contactResult,eventResult,relationResult,documentResult]=await Promise.all([
 supabase.from('central_contacts').select('*').eq('owner_id',user.id).is('archived_at',null).order('display_name',{ascending:true}).limit(2000),
 supabase.from('central_contact_interactions').select('*').eq('owner_id',user.id).order('occurred_at',{ascending:false}).limit(5000),
 supabase.from('central_contact_documents').select('id,contact_id,document_id,interaction_id,relation_type,created_at').eq('owner_id',user.id).limit(10000),
@@ -471,8 +471,8 @@ async function flushContactEditor(){
  return !String($('autosaveStatus').textContent).startsWith('Enregistrement à vérifier');
 }
 function openContact(c){
- if(!user){toast('Ouvrez Contact Intelligent depuis Mon Univers pour créer ou modifier une fiche.');return;}
  $('contactForm').reset();
+ if(!user)$('autosaveStatus').textContent='Fiche ouverte. Connectez-vous depuis Mon Univers pour pouvoir enregistrer les modifications.';
  $('birthday').value=c?.birthday||c?.customFields?.birth_date||'';
  $('contactId').value=c?.id||'';
  $('contactModalTitle').textContent=c?'Modifier le contact':'Nouveau contact';
