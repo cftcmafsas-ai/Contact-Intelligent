@@ -197,7 +197,7 @@ body::after{
 
 
 /* DISPOSITION EN DEUX PARTIES — écran de travail uniquement */
-body:not(.create-page) #contactsLayout.layout{
+#contactsLayout.layout{
   display:grid!important;
   grid-template-columns:minmax(280px,.78fr) 30px minmax(520px,1.22fr)!important;
   grid-template-rows:minmax(620px,auto)!important;
@@ -210,8 +210,8 @@ body:not(.create-page) #contactsLayout.layout{
   overflow-y:visible!important;
   box-sizing:border-box!important;
 }
-body:not(.create-page) #contactsLayout.layout > #contactDirectory,
-body:not(.create-page) #contactsLayout.layout > #contactDetail{
+#contactsLayout.layout > #contactDirectory,
+#contactsLayout.layout > #contactDetail{
   display:flex!important;
   flex-direction:column!important;
   grid-row:1!important;
@@ -233,8 +233,8 @@ body:not(.create-page) #contactsLayout.layout > #contactDetail{
   position:relative!important;
   transform:none!important;
 }
-body:not(.create-page) #contactsLayout.layout > #contactDirectory{grid-column:1!important}
-body:not(.create-page) #contactsLayout.layout > .contact-book-spine{
+#contactsLayout.layout > #contactDirectory{grid-column:1!important}
+#contactsLayout.layout > .contact-book-spine{
   display:block!important;
   grid-column:2!important;
   grid-row:1!important;
@@ -251,34 +251,34 @@ body:not(.create-page) #contactsLayout.layout > .contact-book-spine{
   position:relative!important;
   z-index:1!important;
 }
-body:not(.create-page) #contactsLayout.layout > #contactDetail{
+#contactsLayout.layout > #contactDetail{
   grid-column:3!important;
   border-left:0!important;
 }
-body:not(.create-page) #contactsLayout #contactList{
+#contactsLayout #contactList{
   flex:1 1 auto!important;
   min-height:180px!important;
   max-height:calc(100vh - 330px)!important;
   overflow-y:auto!important;
   overflow-x:hidden!important;
 }
-body:not(.create-page) #contactsLayout .contact-create-button{
+#contactsLayout .contact-create-button{
   display:block!important;
   flex:0 0 auto!important;
   width:100%!important;
   margin:0 0 14px!important;
 }
 @media(max-width:900px){
-  body:not(.create-page) #contactsLayout.layout{
+  #contactsLayout.layout{
     grid-template-columns:minmax(260px,.78fr) 24px minmax(520px,1.22fr)!important;
     overflow-x:auto!important;
   }
-  body:not(.create-page) #contactsLayout.layout > .contact-book-spine{
+  #contactsLayout.layout > .contact-book-spine{
     width:24px!important;
     min-width:24px!important;
   }
-  body:not(.create-page) #contactsLayout.layout > #contactDirectory,
-  body:not(.create-page) #contactsLayout.layout > #contactDetail{padding:16px!important}
+  #contactsLayout.layout > #contactDirectory,
+  #contactsLayout.layout > #contactDetail{padding:16px!important}
 }
 
 /* Répertoire personnalisable et éditeur intégré à la page de droite */
