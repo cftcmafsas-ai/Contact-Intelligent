@@ -202,34 +202,58 @@ body::after{
 .shell{position:relative!important;z-index:1!important}
 
 
-/* FIX EXPLICITE DU REPERTOIRE : colonne gauche visible sur ordinateur */
+/* Disposition en double page inspirée de Calendrier Égyptien.
+   Mise en page statique : aucune animation ni transformation modifiée. */
 #contactsLayout.layout{
  display:grid!important;
- grid-template-columns:minmax(280px,.82fr) minmax(520px,1.35fr)!important;
- gap:18px!important;
- align-items:start!important;
+ grid-template-columns:minmax(260px,.72fr) 20px minmax(520px,1.28fr)!important;
+ gap:0!important;
+ align-items:stretch!important;
  width:100%!important;
+ min-width:800px!important;
+ overflow-x:auto!important;
 }
 #contactsLayout>#contactDirectory{
- display:block!important;visibility:visible!important;opacity:1!important;
- min-width:0!important;width:auto!important;grid-column:1!important;grid-row:1!important;
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ min-width:0!important;
+ width:auto!important;
+ grid-column:1!important;
+ grid-row:1!important;
+ border-radius:14px 3px 3px 14px!important;
 }
-#contactsLayout>#contactDirectory .contact-list{display:grid!important;min-height:120px}
-#contactsLayout>#contactDirectory~.panel{
- display:block!important;grid-column:2!important;grid-row:1!important;min-width:0!important;
+#contactsLayout>.contact-book-spine{
+ grid-column:2!important;
+ grid-row:1!important;
+ min-height:100%;
+ background:
+  radial-gradient(ellipse 10px 5px at 50% 50%,transparent 48%,rgba(112,239,255,.9) 54%,rgba(119,103,238,.75) 73%,transparent 80%) 0 0/100% 48px repeat-y;
+ filter:drop-shadow(0 0 7px rgba(77,240,255,.32));
 }
-/* Le répertoire reste à gauche, même sur une fenêtre étroite.
-   La fiche conserve sa largeur minimale de 520 px. */
-@media(max-width:880px){
+#contactsLayout>#contactDetail{
+ display:block!important;
+ grid-column:3!important;
+ grid-row:1!important;
+ min-width:520px!important;
+ width:auto!important;
+ border-radius:3px 14px 14px 3px!important;
+}
+#contactsLayout .contact-create-button{
+ display:block!important;
+ width:100%;
+ margin:0 0 14px;
+ white-space:normal;
+}
+@media(max-width:820px){
  #contactsLayout.layout{
-  grid-template-columns:minmax(220px,.7fr) minmax(520px,1.3fr)!important;
-  width:max-content!important;
-  min-width:100%!important;
+  grid-template-columns:minmax(260px,.72fr) 14px minmax(520px,1.28fr)!important;
+  min-width:794px!important;
  }
- #contactsLayout>#contactDirectory{grid-column:1!important;grid-row:1!important}
- #contactsLayout>#contactDirectory~.panel{grid-column:2!important;grid-row:1!important}
+ #contactsLayout>.contact-book-spine{
+  background-size:100% 42px;
+ }
 }
-
 </style>
 <!-- Publication GitHub : source statique racine -->
 </head>
@@ -246,10 +270,12 @@ body::after{
 <main class="layout" id="contactsLayout">
  <section class="panel" id="contactDirectory">
   <div class="panel-head"><h3>Répertoire</h3><span class="muted" id="resultCount">0 résultat</span></div>
+  <button class="btn primary contact-create-button" id="createContactBtn" type="button">＋ Créer une nouvelle fiche</button>
   <div class="toolbar"><input class="field" id="search" placeholder="Rechercher un nom, une société, un numéro…"><button class="btn small" id="searchBtn" type="button">⌕ Rechercher</button><select class="field" id="filter"><option value="all">Tous les contacts</option><option value="favorites">Favoris</option><option value="professional">Professionnels</option><option value="personal">Personnels</option></select></div>
   <div class="contact-list" id="contactList"><div class="empty">Votre répertoire est prêt à accueillir vos premiers contacts.</div></div>
  </section>
- <section class="panel">
+ <div class="contact-book-spine" aria-hidden="true"></div>
+ <section class="panel" id="contactDetail">
   <div class="panel-head"><h3>Fiche relationnelle</h3><span class="tag" id="profileType">Aucune sélection</span></div>
   <div id="detail"><div class="detail-empty"><div><div class="symbol">◎</div><strong>Sélectionnez un contact</strong><p>Sa fiche et l'historique de vos échanges apparaîtront ici.</p></div></div></div>
  </section>
@@ -420,7 +446,7 @@ $('contactDocumentInput').addEventListener('change',e=>{const file=e.target.file
 $('profilePhoto').addEventListener('change',()=>{const file=$('profilePhoto').files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Choisissez un fichier image.');return;}if(file.size>5*1024*1024){toast('La photo doit faire 5 Mo maximum.');return;}fileToDataUrl(file).then(data=>{$('photoData').value=data;$('photoPreview').textContent='Nouvelle photo prête à être enregistrée dans Mon Univers.';}).catch(error=>toast(error.message));});
 $('eventAttachments').addEventListener('change',()=>{$('attachmentPreview').textContent=[...$('eventAttachments').files].map(f=>f.name+' ('+(f.size/1048576).toFixed(2)+' Mo)').join(' · ');});
 $('startRecordingBtn').onclick=startCallRecording;$('stopRecordingBtn').onclick=stopCallRecording;$('eventDialog').addEventListener('close',()=>{if(activeRecorder&&activeRecorder.state!=='inactive')stopCallRecording();});
-$('addBtn').onclick=()=>{location.href='./index.html?page=create';};$('search').addEventListener('input',render);$('searchBtn').addEventListener('click',()=>{render();$('search').focus();});$('filter').addEventListener('change',render);$('addDocumentBtn')?.addEventListener('click',()=>$('contactDocumentInput').click());document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{if(createPage){location.href='./index.html';return;}b.closest('dialog').close();});
+$('addBtn').onclick=()=>{location.href='./index.html?page=create';};$('createContactBtn').onclick=()=>{location.href='./index.html?page=create';};$('search').addEventListener('input',render);$('searchBtn').addEventListener('click',()=>{render();$('search').focus();});$('filter').addEventListener('change',render);$('addDocumentBtn')?.addEventListener('click',()=>$('contactDocumentInput').click());document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{if(createPage){location.href='./index.html';return;}b.closest('dialog').close();});
 await getSession();await load();
 if(createPage){document.body.classList.add('create-page');openContact(null);$('contactModalTitle').textContent='Créer une fiche';$('contactForm').querySelector('button[type="submit"]').textContent='Enregistrer la fiche';}
 </script>
