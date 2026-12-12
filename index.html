@@ -40,7 +40,7 @@ body::after{
  background:radial-gradient(ellipse at 20% 30%,rgba(0,220,255,.25),transparent 44%),radial-gradient(ellipse at 80% 56%,rgba(255,30,218,.23),transparent 46%);
  filter:none;
 }
-@keyframes contact-bubble-drift{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.035)}}
+@keyframes contact-bubble-drift{from{transform:translate3d(-4%,1%,0) scale(.98)}to{transform:translate3d(4%,-3%,0) scale(1.05)}}
 .shell{position:relative;z-index:1}
 .top{padding:12px 15px;border:1px solid rgba(0,225,255,.64);border-radius:20px;background:rgba(5,10,42,.12);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 18px rgba(0,213,255,.18),0 0 32px rgba(101,58,255,.14),inset 0 1px rgba(255,255,255,.22)}
 .brand h1,.hero-card h2,.panel-head h3{color:#fff;text-shadow:0 0 9px rgba(255,255,255,.28),0 0 20px rgba(0,205,255,.24)}
@@ -159,7 +159,7 @@ body::before{
   radial-gradient(circle at 83% 91%,rgba(255,255,255,.20) 0 11px,rgba(190,75,255,.29) 12px 19px,transparent 58px),
   radial-gradient(circle at 49% 91%,rgba(255,255,255,.20) 0 6px,rgba(63,185,255,.26) 7px 12px,transparent 42px);
  filter:saturate(2) contrast(1.15);
- animation:contact-bubble-drift 30s ease-in-out infinite alternate;
+ animation:contact-bubble-drift 12s ease-in-out infinite alternate;
 }
 .top,.hero-card,.panel,.stat,.contact,.info,.notice,.empty,.field,.btn,.tag,
 dialog,dialog::backdrop{
@@ -188,7 +188,7 @@ body::before{
   radial-gradient(circle at 83% 91%,rgba(255,255,255,.62) 0 7px,rgba(190,75,255,.72) 8px 18px,rgba(190,75,255,.15) 19px 35px,transparent 58px),
   radial-gradient(circle at 49% 91%,rgba(255,255,255,.62) 0 5px,rgba(63,185,255,.72) 6px 12px,rgba(63,185,255,.15) 13px 25px,transparent 42px)!important;
  filter:saturate(1.45) contrast(1.08)!important;
- animation:contact-bubble-drift 30s ease-in-out infinite alternate!important;
+ animation:contact-bubble-drift 12s ease-in-out infinite alternate!important;
  opacity:1!important;
 }
 body::after{
