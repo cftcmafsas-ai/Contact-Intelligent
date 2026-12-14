@@ -313,7 +313,7 @@ body::after{
 <div class="shell">
 <header class="top">
  <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><div><div class="eyebrow">Votre espace relationnel</div><h1>Univers contact intelligent</h1><p>Les personnes, les échanges et leur histoire réunis.</p></div></div>
- <div class="top-actions"><a class="btn ghost" href="https://univers.rodolphetorrestirado.com/">Retour à Univers</a></div>
+ <div class="top-actions"><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour à Univers</a></div>
 </header>
 <section class="hero">
  <div class="hero-card"><div class="eyebrow">Un répertoire vivant</div><h2>Chaque relation a son histoire.</h2><p>Retrouvez vos contacts, leurs échanges, leurs documents, leurs photos et toutes les informations utiles dans votre application Univers contact intelligent, connectée au socle central de Univers.</p></div>
@@ -379,7 +379,7 @@ async function requestParentSession(){
  if(window.parent===window)return null;
  let parentOrigin='';
  try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
- if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+ if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
  return await new Promise((resolve,reject)=>{
   const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
   function receive(event){
