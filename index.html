@@ -382,7 +382,6 @@ async function requestParentSession(){
  if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
  return await new Promise((resolve,reject)=>{
   const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
-  const timer=setTimeout(()=>{window.removeEventListener('message',receive);reject(new Error('Univers ne répond pas à la demande de connexion.'));},10000);
   function receive(event){
    if(event.source!==window.parent||event.origin!==parentOrigin)return;
    const data=event.data||{};
@@ -390,8 +389,8 @@ async function requestParentSession(){
    if(data.type==='MU_CENTRAL_APP_SESSION_ERROR'){
     clearTimeout(timer);window.removeEventListener('message',receive);reject(new Error(data.error||'Connexion centrale impossible.'));return;
    }
-   if(data.type!=='MU_CENTRAL_APP_SESSION_RESPONSE'||!data.token_hash||data.otp_type!=='magiclink')return;
-   clearTimeout(timer);window.removeEventListener('message',receive);resolve({token_hash:data.token_hash,type:data.otp_type});
+   if(data.type!=='MU_CENTRAL_APP_SESSION_RESPONSE'||!data.session?.access_token||!data.session?.refresh_token)return;
+   window.removeEventListener('message',receive);resolve(data.session);
   }
   window.addEventListener('message',receive);
   window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:APP},parentOrigin);
@@ -411,28 +410,18 @@ async function getSession(){
   if(current.error)throw current.error;
   session=current.data.session;
  }
- if(!session?.user&&window.parent!==window){
+ if(window.parent!==window){
   const handoff=await requestParentSession();
-  if(handoff){
-   const verified=await supabase.auth.verifyOtp({token_hash:handoff.token_hash,type:handoff.type});
-   if(verified.error)throw verified.error;
-   session=verified.data.session;
+  if(handoff?.access_token&&handoff?.refresh_token){
+   const transferred=await supabase.auth.setSession({access_token:handoff.access_token,refresh_token:handoff.refresh_token});
+   if(transferred.error)throw transferred.error;
+   session=transferred.data.session;
   }
  }
  if(!session?.user){
   // L'application autonome reste accessible directement, sans redirection ni écran de connexion.
   // Les données privées restent protégées et ne sont chargées qu'avec une session centrale.
   return null;
- }
- const {data:access,error:accessError}=await supabase.from('app_access')
-  .select('access_level,managed_apps!inner(slug)')
-  .eq('user_id',session.user.id)
-  .eq('managed_apps.slug',APP)
-  .maybeSingle();
- if(accessError)throw accessError;
- if(!access||!['admin','user','viewer'].includes(access.access_level)){
-  await supabase.auth.signOut();
-  throw new Error('Cette application ne fait pas partie de vos autorisations Univers.');
  }
  return session;
 }
